@@ -251,7 +251,7 @@
       }
 
       html.xmas .hero h1 {
-        margin-top: 64px;
+        margin-top: 22px;
       }
 
       h1 {
@@ -259,7 +259,7 @@
         font-size: clamp(2rem, 9vw, 2.5rem);
         line-height: 1.08;
         letter-spacing: -0.035em;
-        margin-top: 28px;
+        margin-top: 22px;
       }
 
       h1 .hl {
@@ -267,7 +267,7 @@
       }
 
       .sub {
-        margin-top: 10px;
+        margin-top: 6px;
         font-size: 0.9rem;
         color: var(--muted);
       }
@@ -276,7 +276,7 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        margin-top: 16px;
+        margin-top: 12px;
         padding: 6px 12px;
         border-radius: 999px;
         background: var(--green-soft);
@@ -317,7 +317,7 @@
 
       /* ---------- Section heads ---------- */
       section {
-        margin-top: 48px;
+        margin-top: 36px;
       }
 
       .head {
@@ -583,8 +583,8 @@
         align-items: center;
         gap: 14px;
         width: 100%;
-        margin-top: 36px;
-        padding: 14px 14px 14px 14px;
+        margin-top: 26px;
+        padding: 14px 14px 14px 20px;
         border-radius: 22px;
         border: 1px solid var(--line);
         background: #fff;
@@ -609,6 +609,50 @@
         background: var(--gold-soft);
         font-size: 1.35rem;
         flex-shrink: 0;
+      }
+
+      html.xmas .menu-link {
+        border: 1.5px solid transparent;
+        background:
+          linear-gradient(#fff, #fff) padding-box,
+          linear-gradient(90deg, #c8102e, #e3b04b, #1f6b47, #e3b04b, #c8102e) border-box;
+        background-size:
+          100% 100%,
+          300% 100%;
+        animation:
+          glowBorder 8s linear infinite,
+          glowPulse 3.2s ease-in-out infinite;
+      }
+
+      html.xmas .menu-link:hover {
+        border-color: transparent;
+      }
+
+      @keyframes glowBorder {
+        from {
+          background-position:
+            0 0,
+            0% 0;
+        }
+        to {
+          background-position:
+            0 0,
+            300% 0;
+        }
+      }
+
+      @keyframes glowPulse {
+        0%,
+        100% {
+          box-shadow:
+            0 0 0 4px rgba(227, 176, 75, 0.08),
+            0 12px 28px -16px rgba(200, 16, 46, 0.3);
+        }
+        50% {
+          box-shadow:
+            0 0 0 6px rgba(227, 176, 75, 0.14),
+            0 14px 34px -14px rgba(200, 16, 46, 0.42);
+        }
       }
 
       .menu-link .txt {
@@ -1147,7 +1191,6 @@
 
       <!-- Full menu link -->
       <button class="menu-link rise" id="open-menu" type="button" style="animation-delay: 0.3s">
-        <span class="ico" aria-hidden="true">📖</span>
         <span class="txt">
           <b>View full menu</b>
           <span>Pork, platters, drinks, desserts &amp; more</span>
