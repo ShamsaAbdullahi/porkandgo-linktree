@@ -5,1011 +5,817 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Pork & Go - We Got The Meats. Premium meat restaurant in Nairobi CBD. Now opening a new location!"
+      content="Pork & Go - We Got The Meats. Pork, platters and good times in Nairobi CBD. Two locations: Braidwood House and Development House."
     />
     <meta
       name="keywords"
-      content="pork, restaurant, nairobi, meat, grill, dining, tom mboya, cuttack"
+      content="pork, restaurant, nairobi, meat, grill, platters, tom mboya, development house"
     />
+    <meta name="theme-color" content="#FBF8F3" />
     <title>Pork & Go - We Got The Meats</title>
     <link rel="preload" as="image" href="images/png_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script src="https://cdn.tailwindcss.com"></script>
     <style>
-      * {
-        font-family: "Manrope", sans-serif;
-        scroll-behavior: smooth;
+      :root {
+        --bg: #fbf8f3;
+        --ink: #1f1d1a;
+        --muted: #8a847b;
+        --line: #e9e3d9;
+        --accent: #e4572e;
+        --accent-dark: #c9431d;
+        --pine: #2f6b4f;
+        --serif: "Fraunces", Georgia, serif;
+        --sans: "Manrope", system-ui, sans-serif;
       }
-      body {
+
+      * {
+        box-sizing: border-box;
         margin: 0;
         padding: 0;
       }
-      #loading-screen {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(
-          135deg,
-          #fff5f0 0%,
-          #ffffff 50%,
-          #fff5f0 100%
-        );
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        z-index: 9999;
-        transition:
-          opacity 0.5s ease-out,
-          visibility 0.5s ease-out;
+
+      html {
+        scroll-behavior: smooth;
       }
-      #loading-screen.hidden {
-        opacity: 0;
-        visibility: hidden;
+
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.5;
       }
-      .loading-logo {
-        width: 200px;
-        height: auto;
-        margin-bottom: 30px;
-        animation: fadeInScale 0.6s ease-out;
+
+      a {
+        color: inherit;
+        text-decoration: none;
       }
-      .loading-spinner {
-        width: 50px;
-        height: 50px;
-        border: 4px solid #fed7aa;
-        border-top: 4px solid #ea580c;
-        border-radius: 50%;
-        animation: spin 1s linear infinite;
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 6px;
       }
-      .loading-text {
-        margin-top: 20px;
-        color: #ea580c;
-        font-size: 16px;
-        font-weight: 600;
-        animation: pulse 2s ease-in-out infinite;
-      }
-      .loading-tagline {
-        margin-top: 8px;
-        color: #9ca3af;
-        font-size: 14px;
-        font-weight: 500;
-      }
-      @keyframes spin {
-        0% {
-          transform: rotate(0deg);
-        }
-        100% {
-          transform: rotate(360deg);
-        }
-      }
-      @keyframes fadeInScale {
-        0% {
-          opacity: 0;
-          transform: scale(0.8);
-        }
-        100% {
-          opacity: 1;
-          transform: scale(1);
-        }
-      }
-      @keyframes pulse {
-        0%,
-        100% {
-          opacity: 1;
-        }
-        50% {
-          opacity: 0.6;
-        }
-      }
-      .parallax-wrapper {
-        transform-style: preserve-3d;
-      }
-      .parallax-layer {
-        transition: transform 0.3s ease-out;
-      }
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
-      }
-      @keyframes slideDown {
-        from {
-          opacity: 0;
-          transform: translate3d(0, -20px, 0);
-        }
-        to {
-          opacity: 1;
-          transform: translate3d(0, 0, 0);
-        }
-      }
-      @keyframes slideUp {
-        from {
-          opacity: 0;
-          transform: translate3d(0, 30px, 0);
-        }
-        to {
-          opacity: 1;
-          transform: translate3d(0, 0, 0);
-        }
-      }
-      @keyframes pulse-glow {
-        0%,
-        100% {
-          box-shadow: 0 0 20px rgba(234, 88, 12, 0.3);
-        }
-        50% {
-          box-shadow: 0 0 30px rgba(234, 88, 12, 0.5);
-        }
-      }
-      .smooth-animate {
-        transform: translate3d(0, 0, 0);
-        backface-visibility: hidden;
-        -webkit-font-smoothing: subpixel-antialiased;
-      }
-      @keyframes shimmer {
-        0% {
-          background-position: -1000px 0;
-        }
-        100% {
-          background-position: 1000px 0;
-        }
-      }
-      .shimmer {
-        background: linear-gradient(
-          90deg,
-          transparent 0%,
-          rgba(255, 255, 255, 0.3) 50%,
-          transparent 100%
-        );
-        background-size: 1000px 100%;
-        animation: shimmer 3s infinite;
-      }
-      .image-skeleton {
-        background: linear-gradient(
-          90deg,
-          #f0f0f0 25%,
-          #e0e0e0 50%,
-          #f0f0f0 75%
-        );
-        background-size: 200% 100%;
-        animation: loading 1.5s infinite;
-      }
-      @keyframes loading {
-        0% {
-          background-position: 200% 0;
-        }
-        100% {
-          background-position: -200% 0;
-        }
-      }
-      ::-webkit-scrollbar {
-        width: 10px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #171717;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #ea580c;
-        border-radius: 5px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #c2410c;
-      }
-      *:focus-visible {
-        outline: 2px solid #ea580c;
-        outline-offset: 2px;
-      }
-      .progressive-image {
-        position: relative;
-        overflow: hidden;
-      }
-      .progressive-image img {
-        transition: opacity 0.3s ease-in-out;
-      }
-      .progressive-image img.loading {
-        opacity: 0;
-      }
-      .progressive-image img.loaded {
-        opacity: 1;
-      }
-      #root {
-        opacity: 0;
-        transition: opacity 0.5s ease-in;
-      }
-      #root.loaded {
-        opacity: 1;
-      }
-      .static-fallback {
-        min-height: 100vh;
-        padding: 24px 16px 40px;
-        background: linear-gradient(135deg, #fff7ed 0%, #ffffff 50%, #fff7ed 100%);
-        color: #171717;
-      }
-      .static-fallback__inner {
-        width: min(100%, 32rem);
+
+      .page {
+        width: min(100%, 26rem);
         margin: 0 auto;
+        padding: 48px 24px 40px;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
         text-align: center;
       }
-      .static-fallback__logo {
-        width: min(15rem, 72vw);
+
+      .logo {
+        width: 150px;
         height: auto;
-        margin: 0 auto 28px;
+        display: block;
+        margin: 0 auto 36px;
+        transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
-      .static-fallback__links {
+
+      .logo:hover {
+        transform: rotate(-3deg) scale(1.04);
+      }
+
+      .greeting {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: 1.05rem;
+        color: var(--pine);
+        letter-spacing: 0.01em;
+      }
+
+      .greeting .spark {
+        display: inline-block;
+        margin-left: 4px;
+        animation: twinkle 3.2s ease-in-out infinite;
+      }
+
+      h1 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-style: italic;
+        font-size: clamp(2.4rem, 10vw, 2.9rem);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin-top: 6px;
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 18px;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .dot {
+        position: relative;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #3aa46b;
+      }
+
+      .dot::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: inherit;
+        animation: ping 2.4s ease-out infinite;
+      }
+
+      .status.closed .dot {
+        background: #c9c2b6;
+      }
+
+      .status.closed .dot::after {
+        display: none;
+      }
+
+      /* ---------- Buttons ---------- */
+      .actions {
         display: grid;
+        gap: 10px;
+        margin-top: 36px;
+      }
+
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        height: 54px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition:
+          transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+          background 0.2s,
+          border-color 0.2s;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn:active {
+        transform: translateY(0) scale(0.98);
+      }
+
+      .btn svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-dark);
+      }
+
+      .btn-ghost {
+        border: 1px solid var(--line);
+        color: var(--ink);
+      }
+
+      .btn-ghost:hover {
+        border-color: var(--ink);
+      }
+
+      /* ---------- Sections ---------- */
+      section {
+        margin-top: 44px;
+        padding-top: 28px;
+        border-top: 1px solid var(--line);
+      }
+
+      .label {
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+
+      /* Locations */
+      .places {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+
+      .place .tag {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 0.85rem;
+        color: var(--accent);
+      }
+
+      .place h3 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin-top: 2px;
+      }
+
+      .place p {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .arrow-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-top: 10px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 1px;
+        transition: border-color 0.2s;
+      }
+
+      .arrow-link span {
+        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .arrow-link:hover {
+        border-color: var(--ink);
+      }
+
+      .arrow-link:hover span {
+        transform: translateX(3px);
+      }
+
+      .hours {
+        margin-top: 20px;
+        font-size: 0.8rem;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      /* Favourites */
+      .dish {
+        display: flex;
+        align-items: baseline;
         gap: 12px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+        transition: padding 0.25s ease;
       }
-      .static-fallback__link {
-        display: block;
-        padding: 16px;
-        border: 1px solid #e5e5e5;
-        border-radius: 16px;
-        background: #ffffff;
-        color: #171717;
-        text-align: left;
-        text-decoration: none;
-        box-shadow: 0 1px 2px rgba(23, 23, 23, 0.06);
+
+      .dish:first-of-type {
+        padding-top: 0;
       }
-      .static-fallback__link strong,
-      .static-fallback__link span {
-        display: block;
+
+      .dish:hover {
+        padding-left: 4px;
       }
-      .static-fallback__link strong {
-        font-size: 14px;
-        font-weight: 700;
+
+      .dish-name {
+        font-family: var(--serif);
+        font-size: 1.15rem;
       }
-      .static-fallback__link span {
-        margin-top: 4px;
-        color: #737373;
-        font-size: 12px;
-        line-height: 1.4;
+
+      .dish-desc {
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin-top: 2px;
       }
-      .static-fallback__socials {
+
+      .dish-body {
+        flex: 1;
+      }
+
+      .dish-price {
+        font-size: 0.85rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .perk {
+        font-size: 0.78rem;
+        color: var(--pine);
+        margin-top: 14px;
+      }
+
+      .menu-btn {
+        margin-top: 22px;
+        width: 100%;
+        background: none;
+        cursor: pointer;
+        font-family: inherit;
+      }
+
+      /* Footer */
+      footer {
+        margin-top: 52px;
+        text-align: center;
+      }
+
+      .socials {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .socials a,
+      .socials button {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: none;
+        background: none;
+        color: var(--ink);
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .socials a:hover,
+      .socials button:hover {
+        background: #f1ebe1;
+        transform: translateY(-2px);
+      }
+
+      .socials svg {
+        width: 19px;
+        height: 19px;
+      }
+
+      .fine {
+        margin-top: 14px;
+        font-size: 0.72rem;
+        color: var(--muted);
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 28px;
+        transform: translate(-50%, 20px);
+        background: var(--ink);
+        color: #fff;
+        font-size: 0.82rem;
+        padding: 10px 18px;
+        border-radius: 999px;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.25s,
+          transform 0.25s;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      /* ---------- Menu overlay ---------- */
+      .menu {
+        position: fixed;
+        inset: 0;
+        background: var(--bg);
+        overflow-y: auto;
+        z-index: 50;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.3s,
+          visibility 0.3s;
+      }
+
+      .menu.open {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .menu-inner {
+        width: min(100%, 40rem);
+        margin: 0 auto;
+        padding: 72px 20px 60px;
+      }
+
+      .menu h2 {
+        font-family: var(--serif);
+        font-style: italic;
+        font-weight: 400;
+        font-size: 2.2rem;
+        text-align: center;
+        margin-bottom: 8px;
+      }
+
+      .menu-nav {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 10px;
-        margin-top: 24px;
+        gap: 6px;
+        margin-bottom: 36px;
       }
-      .static-fallback__socials a {
-        color: #ea580c;
-        font-size: 13px;
-        font-weight: 700;
-        text-decoration: none;
+
+      .menu-nav a {
+        font-size: 0.75rem;
+        padding: 6px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        transition: border-color 0.2s;
+      }
+
+      .menu-nav a:hover {
+        border-color: var(--ink);
+      }
+
+      .menu figure {
+        margin-bottom: 40px;
+        scroll-margin-top: 20px;
+      }
+
+      .menu figcaption {
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-align: center;
+        margin-bottom: 12px;
+      }
+
+      .menu img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 14px;
+        background: #f1ebe1;
+        min-height: 200px;
+      }
+
+      .close {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--ink);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        z-index: 51;
+        transition: border-color 0.2s;
+      }
+
+      .close:hover {
+        border-color: var(--ink);
+      }
+
+      .close svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* ---------- Entrance ---------- */
+      .rise {
+        opacity: 0;
+        transform: translateY(12px);
+        animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @keyframes ping {
+        0% {
+          transform: scale(1);
+          opacity: 0.6;
+        }
+        80%,
+        100% {
+          transform: scale(2.6);
+          opacity: 0;
+        }
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1) rotate(0);
+        }
+        50% {
+          opacity: 0.45;
+          transform: scale(0.8) rotate(20deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        .rise {
+          opacity: 1;
+          transform: none;
+        }
       }
     </style>
   </head>
   <body>
-    <!-- Loading Screen — uses actual logo image -->
-    <div id="loading-screen">
-      <img src="images/png_logo.png" alt="Pork & Go" class="loading-logo" />
-      <div class="loading-spinner"></div>
-      <div class="loading-text">Loading your meats...</div>
-    </div>
+    <main class="page">
+      <!-- Hero -->
+      <header class="hero">
+        <img
+          src="images/png_logo.png"
+          alt="Pork & Go - We Got The Meats"
+          class="logo rise"
+        />
+        <!-- Seasonal line: delete or change after the holidays -->
+        <p class="greeting rise" style="animation-delay: 0.1s">
+          Merry Christmas, Nairobi<span class="spark" aria-hidden="true">✦</span>
+        </p>
+        <h1 class="rise" style="animation-delay: 0.18s">Hungry? Pull up.</h1>
+        <p class="status rise" id="status" style="animation-delay: 0.26s">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="status-text">Open daily · 8am – 10pm</span>
+        </p>
+      </header>
 
-    <div id="root">
-      <main class="static-fallback">
-        <div class="static-fallback__inner">
-          <img
-            src="images/png_logo.png"
-            alt="Pork & Go - We Got The Meats"
-            class="static-fallback__logo"
-          />
-          <div class="static-fallback__links">
+      <!-- Actions -->
+      <div class="actions rise" style="animation-delay: 0.34s">
+        <a
+          class="btn btn-primary"
+          href="https://wa.me/254710554077?text=Hi%20Pork%20%26%20Go!%20I'd%20like%20to%20place%20an%20order"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+          </svg>
+          Order on WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="tel:+254710554077">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          Call 0710 554 077
+        </a>
+      </div>
+
+      <!-- Locations -->
+      <section class="rise" style="animation-delay: 0.42s" aria-labelledby="find-us">
+        <h2 class="label" id="find-us">Find us</h2>
+        <div class="places">
+          <div class="place">
+            <p class="tag">The OG</p>
+            <h3>Braidwood House</h3>
+            <p>Tom Mboya St, CBD</p>
             <a
-              class="static-fallback__link"
-              href="https://maps.app.goo.gl/Ry71wsTaM5CkxEsd6"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <strong>New Location - Development House</strong>
-              <span>Opposite Afya centre - Now Open</span>
-            </a>
-            <a
-              class="static-fallback__link"
+              class="arrow-link"
               href="https://maps.app.goo.gl/swjF8fk4HTB4Aq9A9"
               target="_blank"
               rel="noopener noreferrer"
+              >Directions <span>→</span></a
             >
-              <strong>Visit Us - Nairobi CBD - Braidwood House</strong>
-              <span>Tom Mboya St - 8AM-10PM - Dine-in & Takeaway</span>
-            </a>
-            <a class="static-fallback__link" href="images/menu.pdf">
-              <strong>View Full Menu</strong>
-              <span>Open the menu PDF</span>
-            </a>
-            <a
-              class="static-fallback__link"
-              href="https://wa.me/254710554077?text=Hi%20Pork%20%26%20Go!%20I'd%20like%20to%20place%20an%20order"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <strong>WhatsApp Order</strong>
-              <span>Chat with us directly</span>
-            </a>
-            <a class="static-fallback__link" href="tel:0710554077">
-              <strong>Call to Order</strong>
-              <span>0710 554 077</span>
-            </a>
           </div>
-          <div class="static-fallback__socials" aria-label="Social links">
+          <div class="place">
+            <p class="tag">Just opened</p>
+            <h3>Development House</h3>
+            <p>Opp. Afya Centre</p>
             <a
-              href="https://www.instagram.com/pork_and_go/"
+              class="arrow-link"
+              href="https://maps.app.goo.gl/Ry71wsTaM5CkxEsd6"
               target="_blank"
               rel="noopener noreferrer"
-            >Instagram</a>
-            <a
-              href="https://www.tiktok.com/@porkandgo"
-              target="_blank"
-              rel="noopener noreferrer"
-            >TikTok</a>
-            <a
-              href="https://www.facebook.com/porkandgokenya/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Facebook</a>
+              >Directions <span>→</span></a
+            >
           </div>
         </div>
-      </main>
+        <p class="hours">8am – 10pm daily · Dine-in &amp; takeaway</p>
+      </section>
+
+      <!-- Favourites -->
+      <section class="rise" style="animation-delay: 0.5s" aria-labelledby="favourites">
+        <h2 class="label" id="favourites">Favourites</h2>
+        <div id="dishes"></div>
+        <p class="perk">✦ Platters come with free drinks &amp; ice cream</p>
+        <button class="btn btn-ghost menu-btn" id="open-menu" type="button">
+          See the full menu
+        </button>
+      </section>
+
+      <!-- Footer -->
+      <footer class="rise" style="animation-delay: 0.58s">
+        <nav class="socials" aria-label="Social links">
+          <a href="https://www.instagram.com/pork_and_go/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg>
+          </a>
+          <a href="https://www.tiktok.com/@porkandgo" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" /></svg>
+          </a>
+          <a href="https://www.facebook.com/porkandgokenya/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
+          </a>
+          <button type="button" id="share" aria-label="Share this page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg>
+          </button>
+        </nav>
+        <p class="fine">© <span id="year">2026</span> Pork &amp; Go · We got the meats</p>
+      </footer>
+    </main>
+
+    <!-- Full menu -->
+    <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Full menu">
+      <button class="close" id="close-menu" type="button" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+      </button>
+      <div class="menu-inner">
+        <h2>The menu</h2>
+        <nav class="menu-nav" id="menu-nav" aria-label="Menu sections"></nav>
+        <div id="menu-pages"></div>
+      </div>
     </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
       (function () {
-        function revealPage() {
-          const loadingScreen = document.getElementById("loading-screen");
-          const root = document.getElementById("root");
-          if (root) root.classList.add("loaded");
-          if (loadingScreen) {
-            loadingScreen.classList.add("hidden");
-            setTimeout(() => {
-              loadingScreen.style.display = "none";
-            }, 500);
-          }
+        var WA = "https://wa.me/254710554077?text=";
+
+        // ----- Favourites (edit here) -----
+        var dishes = [
+          {
+            name: "Choma Choma",
+            desc: "1kg pork choma, ½ chicken, pilau, ugali, chips",
+            price: "KSh 2,200",
+          },
+          {
+            name: "Bazuu",
+            desc: "1kg pork, ½ chicken, 2 shawarmas, the works",
+            price: "KSh 2,750",
+          },
+          {
+            name: "Mbogi",
+            desc: "Ribs, wet fry, ½ chicken, 12 sticky wings",
+            price: "KSh 3,950",
+          },
+        ];
+
+        var dishesEl = document.getElementById("dishes");
+        dishes.forEach(function (d) {
+          var a = document.createElement("a");
+          a.className = "dish";
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.href =
+            WA +
+            encodeURIComponent(
+              "Hi Pork & Go! I'd like to order the " + d.name + " Platter",
+            );
+          a.setAttribute("aria-label", "Order the " + d.name + " Platter, " + d.price);
+          a.innerHTML =
+            '<div class="dish-body"><div class="dish-name"></div><div class="dish-desc"></div></div><div class="dish-price"></div>';
+          a.querySelector(".dish-name").textContent = d.name;
+          a.querySelector(".dish-desc").textContent = d.desc;
+          a.querySelector(".dish-price").textContent = d.price;
+          dishesEl.appendChild(a);
+        });
+
+        // ----- Open / closed (Nairobi time) -----
+        var status = document.getElementById("status");
+        var statusText = document.getElementById("status-text");
+        function nairobiHour() {
+          var h = new Intl.DateTimeFormat("en-GB", {
+            hour: "numeric",
+            hour12: false,
+            timeZone: "Africa/Nairobi",
+          }).format(new Date());
+          return parseInt(h, 10) % 24;
+        }
+        function updateStatus() {
+          var h = nairobiHour();
+          var open = h >= 8 && h < 22;
+          status.classList.toggle("closed", !open);
+          statusText.textContent = open
+            ? "Open now · till 10pm"
+            : "Closed now · opens 8am";
+        }
+        updateStatus();
+        setInterval(updateStatus, 60000);
+
+        // ----- Full menu -----
+        var pages = [
+          { src: "images/png-1.png", title: "Pork & Fish" },
+          { src: "images/png-2.jpeg", title: "Platters" },
+          { src: "images/png-3.png", title: "White Meat" },
+          { src: "images/png-4.png", title: "Burgers & Wraps" },
+          { src: "images/png-5.png", title: "Drinks" },
+          { src: "images/png-6.png", title: "Desserts" },
+          { src: "images/png-7.png", title: "Wines & Cocktails" },
+        ];
+        var menu = document.getElementById("menu");
+        var nav = document.getElementById("menu-nav");
+        var holder = document.getElementById("menu-pages");
+        var built = false;
+
+        function buildMenu() {
+          if (built) return;
+          built = true;
+          pages.forEach(function (p, i) {
+            var id = "m" + i;
+            var link = document.createElement("a");
+            link.href = "#" + id;
+            link.textContent = p.title;
+            link.addEventListener("click", function (e) {
+              e.preventDefault();
+              document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+            });
+            nav.appendChild(link);
+
+            var fig = document.createElement("figure");
+            fig.id = id;
+            var cap = document.createElement("figcaption");
+            cap.textContent = p.title;
+            var img = document.createElement("img");
+            img.src = p.src;
+            img.alt = p.title + " menu";
+            img.loading = i < 2 ? "eager" : "lazy";
+            img.decoding = "async";
+            fig.appendChild(cap);
+            fig.appendChild(img);
+            holder.appendChild(fig);
+          });
         }
 
-        window.revealPorkAndGoPage = revealPage;
-        if (document.readyState === "loading") {
-          document.addEventListener("DOMContentLoaded", () =>
-            setTimeout(revealPage, 900),
-          );
-        } else {
-          setTimeout(revealPage, 900);
+        var opener = document.getElementById("open-menu");
+        function openMenu() {
+          buildMenu();
+          menu.scrollTop = 0;
+          menu.classList.add("open");
+          document.body.style.overflow = "hidden";
+          document.getElementById("close-menu").focus();
         }
-        window.addEventListener("load", () => setTimeout(revealPage, 250));
-        setTimeout(revealPage, 3500);
-      })();
-    </script>
+        function closeMenu() {
+          menu.classList.remove("open");
+          document.body.style.overflow = "";
+          opener.focus();
+        }
+        opener.addEventListener("click", openMenu);
+        document.getElementById("close-menu").addEventListener("click", closeMenu);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && menu.classList.contains("open")) closeMenu();
+        });
 
-    <script
-      crossorigin
-      src="https://unpkg.com/react@18/umd/react.production.min.js"
-    ></script>
-    <script
-      crossorigin
-      src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"
-    ></script>
-    <script src="https://unpkg.com/@babel/standalone@7.25.7/babel.min.js"></script>
-
-    <script type="text/babel" data-presets="react">
-      const { useState, useEffect, useRef } = React;
-
-      const Menu = ({ className }) => (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={className}
-        >
-          <line x1="4" x2="20" y1="12" y2="12"></line>
-          <line x1="4" x2="20" y1="6" y2="6"></line>
-          <line x1="4" x2="20" y1="18" y2="18"></line>
-        </svg>
-      );
-      const WhatsApp = ({ className }) => (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          className={className}
-        >
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-        </svg>
-      );
-      const Phone = ({ className }) => (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={className}
-        >
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-        </svg>
-      );
-      const X = ({ className }) => (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={className}
-        >
-          <path d="M18 6 6 18"></path>
-          <path d="m6 6 12 12"></path>
-        </svg>
-      );
-      const MapPin = ({ className }) => (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={className}
-        >
-          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
-          <circle cx="12" cy="10" r="3"></circle>
-        </svg>
-      );
-      const Instagram = ({ className }) => (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={className}
-        >
-          <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
-        </svg>
-      );
-      const TikTok = ({ className }) => (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={className}
-        >
-          <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
-        </svg>
-      );
-      const Facebook = ({ className }) => (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={className}
-        >
-          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-        </svg>
-      );
-      const Share2 = ({ className }) => (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={className}
-        >
-          <circle cx="18" cy="5" r="3"></circle>
-          <circle cx="6" cy="12" r="3"></circle>
-          <circle cx="18" cy="19" r="3"></circle>
-          <line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line>
-          <line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line>
-        </svg>
-      );
-      const ChevronUp = ({ className }) => (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={className}
-        >
-          <path d="m18 15-6-6-6 6"></path>
-        </svg>
-      );
-      const Sparkles = ({ className }) => (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={className}
-        >
-          <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
-          <path d="M5 3v4"></path>
-          <path d="M19 17v4"></path>
-          <path d="M3 5h4"></path>
-          <path d="M17 19h4"></path>
-        </svg>
-      );
-
-      const ProgressiveImage = ({ src, alt, className, onLoad }) => {
-        const [isLoaded, setIsLoaded] = useState(false);
-        const [isInView, setIsInView] = useState(false);
-        const imgRef = useRef(null);
-
-        useEffect(() => {
-          const observer = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                  setIsInView(true);
-                  observer.unobserve(entry.target);
-                }
-              });
-            },
-            { rootMargin: "50px" },
-          );
-          if (imgRef.current) observer.observe(imgRef.current);
-          return () => {
-            if (imgRef.current) observer.unobserve(imgRef.current);
-          };
-        }, []);
-
-        const handleLoad = () => {
-          setIsLoaded(true);
-          if (onLoad) onLoad();
-        };
-
-        return (
-          <div ref={imgRef} className="progressive-image">
-            {!isLoaded && <div className={`${className} image-skeleton`}></div>}
-            {isInView && (
-              <img
-                src={src}
-                alt={alt}
-                className={`${className} ${isLoaded ? "loaded" : "loading"}`}
-                onLoad={handleLoad}
-                loading="lazy"
-                decoding="async"
-              />
-            )}
-          </div>
-        );
-      };
-
-      const PorkAndGoLinktree = () => {
-        const [menuOpen, setMenuOpen] = useState(false);
-        const [isVisible, setIsVisible] = useState(false);
-        const [imagesLoaded, setImagesLoaded] = useState(0);
-        const [isOpen, setIsOpen] = useState(true);
-        const [showScrollTop, setShowScrollTop] = useState(false);
-        const [shareSuccess, setShareSuccess] = useState(false);
-        const totalImages = 7;
-        const containerRef = useRef(null);
-
-        useEffect(() => {
-          const hideLoadingScreen = () => {
-            if (window.revealPorkAndGoPage) window.revealPorkAndGoPage();
-            setIsVisible(true);
-          };
-          setTimeout(hideLoadingScreen, 800);
-          const checkOpenStatus = () => {
-            const now = new Date();
-            setIsOpen(now.getHours() >= 8 && now.getHours() < 22);
-          };
-          checkOpenStatus();
-          const interval = setInterval(checkOpenStatus, 60000);
-          return () => clearInterval(interval);
-        }, []);
-
-        useEffect(() => {
-          if (menuOpen) {
-            setImagesLoaded(0);
-            document.body.style.overflow = "hidden";
-          } else document.body.style.overflow = "unset";
-          return () => {
-            document.body.style.overflow = "unset";
-          };
-        }, [menuOpen]);
-
-        useEffect(() => {
-          const handleScroll = () => setShowScrollTop(window.scrollY > 400);
-          window.addEventListener("scroll", handleScroll);
-          return () => window.removeEventListener("scroll", handleScroll);
-        }, []);
-
-        const scrollToTop = () =>
-          window.scrollTo({ top: 0, behavior: "smooth" });
-
-        const handleShare = async () => {
-          const shareData = {
+        // ----- Share -----
+        var toast = document.getElementById("toast");
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add("show");
+          setTimeout(function () {
+            toast.classList.remove("show");
+          }, 2000);
+        }
+        document.getElementById("share").addEventListener("click", function () {
+          var data = {
             title: "Pork & Go - We Got The Meats",
-            text: "Check out Pork & Go restaurant! Premium meats in Nairobi CBD.",
-            url: window.location.href,
+            text: "Hungry? Pull up to Pork & Go 🍖",
+            url: location.href,
           };
-          try {
-            if (navigator.share) await navigator.share(shareData);
-            else {
-              await navigator.clipboard.writeText(window.location.href);
-              setShareSuccess(true);
-              setTimeout(() => setShareSuccess(false), 2000);
-            }
-          } catch (err) {
-            console.log("Error sharing:", err);
+          if (navigator.share) {
+            navigator.share(data).catch(function () {});
+          } else if (navigator.clipboard) {
+            navigator.clipboard.writeText(location.href).then(function () {
+              showToast("Link copied ✦");
+            });
           }
-        };
+        });
 
-        const trackClick = (linkName) =>
-          console.log(`Link clicked: ${linkName}`);
-
-        const menuImages = [
-          {
-            src: "images/png-1.png",
-            alt: "Pork & Fish Menu",
-            title: "Pork & Fish",
-          },
-          {
-            src: "images/png-2.jpeg",
-            alt: "Nyama Nyama Platters",
-            title: "Platters",
-          },
-          {
-            src: "images/png-3.png",
-            alt: "White Meat Menu",
-            title: "White Meat",
-          },
-          {
-            src: "images/png-4.png",
-            alt: "Burgers & Wraps",
-            title: "Burgers & Wraps",
-          },
-          { src: "images/png-5.png", alt: "Drinks Menu", title: "Drinks" },
-          { src: "images/png-6.png", alt: "Desserts Menu", title: "Desserts" },
-          {
-            src: "images/png-7.png",
-            alt: "Wines & Cocktails",
-            title: "Wines & Cocktails",
-          },
-        ];
-
-        const links = [
-          {
-            icon: MapPin,
-            text: "New Location - Development House",
-            subtext: "Opposite Afya centre• Now Open",
-            href: "https://maps.app.goo.gl/Ry71wsTaM5CkxEsd6",
-            primary: false,
-            isNew: true,
-            onClick: () => trackClick("New Location - Development House"),
-          },
-          {
-            icon: MapPin,
-            text: "Visit Us - Nairobi CBD • Braidwood House",
-            subtext: "Tom Mboya St • 8AM-10PM • Dine-in & Takeaway",
-            href: "https://maps.app.goo.gl/swjF8fk4HTB4Aq9A9",
-            primary: false,
-            showStatus: true,
-          },
-          {
-            icon: Menu,
-            text: "View Full Menu",
-            subtext: "See what we offer",
-            onClick: () => {
-              setMenuOpen(true);
-              trackClick("Menu");
-            },
-            primary: false,
-          },
-          {
-            icon: WhatsApp,
-            text: "WhatsApp Order",
-            subtext: "Chat with us directly",
-            href: "https://wa.me/254710554077?text=Hi%20Pork%20%26%20Go!%20I'd%20like%20to%20place%20an%20order",
-            primary: false,
-            onClick: () => trackClick("WhatsApp"),
-          },
-          {
-            icon: Phone,
-            text: "Call to Order",
-            subtext: "0710 554 077",
-            href: "tel:0710554077",
-            primary: false,
-            onClick: () => trackClick("Phone"),
-          },
-        ];
-
-        const socialLinks = [
-          {
-            icon: Instagram,
-            text: "Instagram",
-            href: "https://www.instagram.com/pork_and_go/",
-          },
-          {
-            icon: TikTok,
-            text: "TikTok",
-            href: "https://www.tiktok.com/@porkandgo",
-          },
-          {
-            icon: Facebook,
-            text: "Facebook",
-            href: "https://www.facebook.com/porkandgokenya/",
-          },
-        ];
-
-        return (
-          <div className="min-h-screen bg-gradient-to-br from-orange-50/40 via-white to-orange-50/20 py-6 px-4 relative">
-            <div
-              ref={containerRef}
-              className={`max-w-lg mx-auto transition-all duration-1000 transform ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
-            >
-              {/* Logo */}
-              <div className="text-center mb-6 smooth-animate">
-                <img
-                  src="images/png_logo.png"
-                  alt="Pork & Go - We Got The Meats"
-                  className="w-48 sm:w-52 md:w-60 max-w-full h-auto mx-auto transition-transform duration-300 hover:scale-105"
-                  loading="eager"
-                  decoding="async"
-                />
-              </div>
-
-              {/* Main Links */}
-              <div className="space-y-3 mb-6">
-                {links.map((link, index) => {
-                  const Icon = link.icon;
-                  const LinkComponent = link.href ? "a" : "button";
-                  return (
-                    <LinkComponent
-                      key={index}
-                      href={link.href}
-                      onClick={link.onClick}
-                      target={link.href ? "_blank" : undefined}
-                      rel={link.href ? "noopener noreferrer" : undefined}
-                      className={`smooth-animate group w-full bg-white hover:bg-neutral-50 border ${link.isNew ? "border-orange-500 bg-orange-50/30" : "border-neutral-200"} hover:border-orange-500 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-200 ${link.primary ? "p-5" : "p-4"} flex items-center gap-4 cursor-pointer text-left relative ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
-                      style={{
-                        transitionDelay: `${(index + 2) * 100}ms`,
-                        transform: "translate3d(0, 0, 0)",
-                      }}
-                      aria-label={link.text}
-                    >
-                      {link.isNew && (
-                        <div className="absolute -top-2 -right-2 bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1 animate-pulse">
-                          <Sparkles className="w-3 h-3" />
-                          NEW
-                        </div>
-                      )}
-                      {link.showStatus && (
-                        <div
-                          className={`absolute -top-2 -right-2 ${isOpen ? "bg-green-500" : "bg-red-500"} text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1`}
-                        >
-                          <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span>
-                          {isOpen ? "OPEN" : "CLOSED"}
-                        </div>
-                      )}
-                      <div
-                        className={`${link.isNew ? "bg-orange-100" : "bg-orange-50"} rounded-xl p-3 group-hover:bg-orange-100 transition-colors duration-200`}
-                      >
-                        <Icon className="w-5 h-5 text-orange-600" />
-                      </div>
-                      <div className="flex-1">
-                        <div
-                          className={`font-semibold text-neutral-900 ${link.primary ? "text-base" : "text-sm"}`}
-                        >
-                          {link.text}
-                        </div>
-                        {link.subtext && (
-                          <div className="text-xs text-neutral-500 mt-0.5">
-                            {link.subtext}
-                          </div>
-                        )}
-                      </div>
-                      <div className="text-orange-600 text-lg transition-transform duration-200 group-hover:translate-x-1">
-                        →
-                      </div>
-                    </LinkComponent>
-                  );
-                })}
-              </div>
-
-              {/* Social Links */}
-              <div
-                className={`flex justify-center items-center gap-4 mb-6 transition-all duration-700 delay-500 ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"}`}
-              >
-                {socialLinks.map((social, index) => {
-                  const Icon = social.icon;
-                  return (
-                    <a
-                      key={index}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="smooth-animate bg-orange-50 hover:bg-orange-600 text-orange-600 hover:text-white rounded-full p-3 transition-all duration-200 shadow-sm hover:shadow-lg group"
-                      aria-label={social.text}
-                      onClick={() => trackClick(social.text)}
-                      style={{ transform: "translate3d(0, 0, 0)" }}
-                    >
-                      <Icon className="w-6 h-6" />
-                    </a>
-                  );
-                })}
-              </div>
-
-              {/* Share */}
-              <div
-                className={`flex justify-center mb-10 transition-all duration-700 delay-600 ${isVisible ? "opacity-100" : "opacity-0"}`}
-              >
-                <button
-                  onClick={handleShare}
-                  className="smooth-animate inline-flex items-center gap-2 bg-white hover:bg-neutral-50 text-neutral-700 px-6 py-3 rounded-full font-medium text-sm border border-neutral-200 hover:border-orange-500 transition-all duration-200 shadow-sm hover:shadow-md"
-                  aria-label="Share this page"
-                  style={{ transform: "translate3d(0, 0, 0)" }}
-                >
-                  <Share2 className="w-4 h-4" />
-                  {shareSuccess ? "Link Copied!" : "Share"}
-                </button>
-              </div>
-
-              {/* Footer */}
-              <div
-                className={`text-center text-neutral-400 transition-all duration-1000 delay-800 ${isVisible ? "opacity-100" : "opacity-0"}`}
-              >
-                <p className="text-xs">
-                  © 2026 Pork & Go 🔥 All Rights Reserved
-                </p>
-              </div>
-            </div>
-
-            {/* Scroll to Top */}
-            {showScrollTop && (
-              <button
-                onClick={scrollToTop}
-                className="smooth-animate fixed bottom-6 right-6 bg-orange-600 hover:bg-orange-700 text-white rounded-full p-3 shadow-2xl z-40 transition-all duration-200"
-                aria-label="Scroll to top"
-                style={{
-                  animation: "slideUp 0.3s ease-out",
-                  transform: "translate3d(0, 0, 0)",
-                }}
-              >
-                <ChevronUp className="w-5 h-5" />
-              </button>
-            )}
-
-            {/* Menu Modal */}
-            {menuOpen && (
-              <div
-                className="fixed inset-0 bg-black bg-opacity-95 z-50 overflow-y-auto"
-                onClick={() => setMenuOpen(false)}
-                style={{ animation: "fadeIn 0.3s ease-out" }}
-              >
-                <div className="min-h-screen px-4 py-20">
-                  <button
-                    onClick={() => setMenuOpen(false)}
-                    className="fixed top-6 right-6 bg-orange-600 hover:bg-orange-700 text-white rounded-full p-3 shadow-2xl z-50 transition-all duration-300 hover:scale-110"
-                    aria-label="Close menu"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                  {showScrollTop && (
-                    <button
-                      onClick={scrollToTop}
-                      className="fixed bottom-6 right-6 bg-white hover:bg-neutral-100 text-orange-600 rounded-full p-3 shadow-2xl z-50 transition-all duration-300 hover:scale-110"
-                      aria-label="Scroll to top"
-                    >
-                      <ChevronUp className="w-5 h-5" />
-                    </button>
-                  )}
-                  <div
-                    className="text-center mb-10"
-                    style={{ animation: "slideDown 0.5s ease-out" }}
-                  >
-                    <h2 className="text-3xl font-bold text-white mb-2">
-                      Our Menu
-                    </h2>
-                    <p className="text-neutral-400 text-sm">
-                      Explore our menu and discover your next favorite dish
-                    </p>
-                  </div>
-                  {imagesLoaded < totalImages && (
-                    <div className="flex flex-col items-center justify-center mb-8">
-                      <div className="w-12 h-12 border-4 border-orange-600 border-t-transparent rounded-full animate-spin"></div>
-                      <p className="text-neutral-400 text-sm mt-3">
-                        Loading menu... ({imagesLoaded}/{totalImages})
-                      </p>
-                    </div>
-                  )}
-                  <div
-                    className="max-w-3xl mx-auto space-y-8"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    {menuImages.map((image, index) => (
-                      <div
-                        key={index}
-                        style={{
-                          animation: "slideUp 0.6s ease-out",
-                          animationDelay: `${index * 100}ms`,
-                          animationFillMode: "both",
-                        }}
-                      >
-                        <h3 className="text-lg font-semibold text-orange-500 mb-3 text-center">
-                          {image.title}
-                        </h3>
-                        <ProgressiveImage
-                          src={image.src}
-                          alt={image.alt}
-                          className="w-full rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
-                          onLoad={() => setImagesLoaded((prev) => prev + 1)}
-                        />
-                      </div>
-                    ))}
-                  </div>
-                  <div className="h-20"></div>
-                </div>
-              </div>
-            )}
-          </div>
-        );
-      };
-
-      const root = ReactDOM.createRoot(document.getElementById("root"));
-      root.render(<PorkAndGoLinktree />);
+        document.getElementById("year").textContent = new Date().getFullYear();
+      })();
     </script>
   </body>
 </html>
