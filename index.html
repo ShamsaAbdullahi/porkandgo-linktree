@@ -577,61 +577,77 @@
         border-color: var(--ink);
       }
 
-      /* ---------- Menu tiles ---------- */
-      .tiles {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-
-      .tile {
+      /* ---------- Full menu link ---------- */
+      .menu-link {
         display: flex;
         align-items: center;
-        gap: 12px;
-        padding: 14px;
-        border-radius: 18px;
+        gap: 14px;
+        width: 100%;
+        margin-top: 36px;
+        padding: 14px 14px 14px 14px;
+        border-radius: 22px;
         border: 1px solid var(--line);
         background: #fff;
         text-align: left;
-        font-size: 0.86rem;
-        font-weight: 700;
-        line-height: 1.25;
+        box-shadow: 0 14px 30px -22px rgba(120, 70, 20, 0.4);
         transition:
           transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
           border-color 0.2s;
       }
 
-      .tile:hover {
+      .menu-link:hover {
         transform: translateY(-2px);
         border-color: var(--ink);
       }
 
-      .tile:last-child {
-        grid-column: 1 / -1;
-      }
-
-      .tile .ico {
+      .menu-link .ico {
         display: grid;
         place-items: center;
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
         background: var(--gold-soft);
-        font-size: 1.15rem;
+        font-size: 1.35rem;
         flex-shrink: 0;
-        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
 
-      .tile:nth-child(3n + 2) .ico {
-        background: var(--red-soft);
+      .menu-link .txt {
+        flex: 1;
+        min-width: 0;
       }
 
-      .tile:nth-child(3n) .ico {
-        background: var(--green-soft);
+      .menu-link b {
+        display: block;
+        font-size: 1.05rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
       }
 
-      .tile:hover .ico {
-        transform: rotate(-8deg) scale(1.08);
+      .menu-link .txt span {
+        display: block;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .menu-link .chev {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--red);
+        color: #fff;
+        flex-shrink: 0;
+        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .menu-link:hover .chev {
+        transform: translateX(3px);
+      }
+
+      .menu-link .chev svg {
+        width: 18px;
+        height: 18px;
       }
 
       /* ---------- Locations ---------- */
@@ -1118,7 +1134,7 @@
         <img src="images/png_logo.png" alt="Pork & Go - We Got The Meats" class="logo rise" width="439" height="216" />
 
         <h1 class="rise" id="headline" style="animation-delay: 0.1s">
-          <span class="xmas-only" id="xmas-line">All I want for Christmas is <span class="hl">choma</span>, msee.</span>
+          <span class="xmas-only" id="xmas-line">All I want for Christmas is <span class="hl">choma.</span></span>
           <span class="not-xmas">Hungry? <span class="hl">Pull up.</span></span>
         </h1>
         <p class="sub xmas-only rise" id="xmas-sub" style="animation-delay: 0.16s">Pork &amp; Go wishes you a meaty Christmas 🎄</p>
@@ -1129,43 +1145,20 @@
         </p>
       </header>
 
-      <!-- Platters -->
-      <section class="rise" style="animation-delay: 0.3s" aria-labelledby="platters-title">
-        <div class="head">
-          <div>
-            <p class="kicker">7 platters</p>
-            <h2 id="platters-title">
-              <span class="xmas-only">Jingle all the pork 🔔</span>
-              <span class="not-xmas">Our platters</span>
-            </h2>
-          </div>
-          <div class="count">
-            <button class="arrow" id="prev" type="button" aria-label="Previous platter">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
-            </button>
-            <span id="counter" aria-live="polite">1 / 7</span>
-            <button class="arrow" id="next" type="button" aria-label="Next platter">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
-            </button>
-          </div>
-        </div>
-        <div class="track" id="track" aria-label="Platters, swipe to see more"></div>
-        <div class="dots" id="dots" aria-label="Choose a platter"></div>
-      </section>
-
-      <!-- Full menu -->
-      <section class="rise" style="animation-delay: 0.36s" aria-labelledby="menu-title">
-        <div class="head">
-          <div>
-            <p class="kicker">Everything else</p>
-            <h2 id="menu-title">The full menu</h2>
-          </div>
-        </div>
-        <div class="tiles" id="tiles"></div>
-      </section>
+      <!-- Full menu link -->
+      <button class="menu-link rise" id="open-menu" type="button" style="animation-delay: 0.3s">
+        <span class="ico" aria-hidden="true">📖</span>
+        <span class="txt">
+          <b>View full menu</b>
+          <span>Pork, platters, drinks, desserts &amp; more</span>
+        </span>
+        <span class="chev" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </span>
+      </button>
 
       <!-- Locations -->
-      <section aria-labelledby="find-title">
+      <section class="rise" style="animation-delay: 0.36s" aria-labelledby="find-title">
         <div class="head">
           <div>
             <p class="kicker">Two spots in town</p>
@@ -1187,6 +1180,30 @@
           </a>
         </div>
         <p class="hours">8am – 10pm daily · Dine-in &amp; takeaway</p>
+      </section>
+
+      <!-- Platters -->
+      <section class="rise" style="animation-delay: 0.42s" aria-labelledby="platters-title">
+        <div class="head">
+          <div>
+            <p class="kicker">7 platters</p>
+            <h2 id="platters-title">
+              <span class="xmas-only">Jingle all the pork 🔔</span>
+              <span class="not-xmas">Our platters</span>
+            </h2>
+          </div>
+          <div class="count">
+            <button class="arrow" id="prev" type="button" aria-label="Previous platter">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+            </button>
+            <span id="counter" aria-live="polite">1 / 7</span>
+            <button class="arrow" id="next" type="button" aria-label="Next platter">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="track" id="track" aria-label="Platters, swipe to see more"></div>
+        <div class="dots" id="dots" aria-label="Choose a platter"></div>
       </section>
 
       <!-- Rate -->
@@ -1404,7 +1421,7 @@
           // Season wording
           var now = nairobiNow();
           if (!(now.getMonth() === 11 && now.getDate() <= 25)) {
-            document.getElementById("xmas-line").innerHTML = 'New year, same <span class="hl">choma</span>, msee.';
+            document.getElementById("xmas-line").innerHTML = 'New year, same <span class="hl">choma.</span>';
             document.getElementById("xmas-sub").textContent =
               now.getMonth() === 11 ? "Happy holidays from Pork & Go ✨" : "Happy New Year from Pork & Go 🥂";
           }
@@ -1582,7 +1599,10 @@
           { src: "images/png-6.png", title: "Desserts", ico: "🍨" },
           { src: "images/png-7.png", title: "Wines & Cocktails", ico: "🍷" },
         ];
-        var tiles = document.getElementById("tiles");
+        var openMenuBtn = document.getElementById("open-menu");
+        openMenuBtn.addEventListener("click", function () {
+          openViewer(0, openMenuBtn);
+        });
         var chips = document.getElementById("chips");
         var viewer = document.getElementById("viewer");
         var vImg = document.getElementById("viewer-img");
@@ -1631,15 +1651,6 @@
         }
 
         pages.forEach(function (p, i) {
-          var t = document.createElement("button");
-          t.type = "button";
-          t.className = "tile";
-          t.innerHTML = '<span class="ico" aria-hidden="true">' + p.ico + "</span><span>" + esc(p.title) + "</span>";
-          t.addEventListener("click", function () {
-            openViewer(i, t);
-          });
-          tiles.appendChild(t);
-
           var c = document.createElement("button");
           c.type = "button";
           c.textContent = p.title;
