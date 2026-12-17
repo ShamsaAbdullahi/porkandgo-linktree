@@ -386,7 +386,7 @@
         gap: 12px;
         width: 100vw;
         margin: 0 calc(50% - 50vw);
-        padding: 6px calc(50vw - min(39vw, 145px)) 30px;
+        padding: 6px calc(50vw - min(33vw, 120px)) 26px;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         scrollbar-width: none;
@@ -398,12 +398,12 @@
       }
 
       .card {
-        flex: 0 0 min(78vw, 290px);
+        flex: 0 0 min(66vw, 240px);
         scroll-snap-align: center;
         display: flex;
         flex-direction: column;
-        padding: 20px 20px 18px;
-        border-radius: 24px;
+        padding: 16px 16px 14px;
+        border-radius: 20px;
         background: #fff;
         border: 1px solid var(--line);
         box-shadow: 0 1px 2px rgba(31, 29, 26, 0.04);
@@ -431,7 +431,7 @@
       }
 
       .card-top svg {
-        width: 34px;
+        width: 26px;
         height: auto;
         flex-shrink: 0;
         margin-top: -4px;
@@ -447,15 +447,15 @@
       }
 
       .card h3 {
-        font-size: 1.3rem;
+        font-size: 1.08rem;
         font-weight: 800;
         letter-spacing: -0.025em;
         line-height: 1.15;
       }
 
       .price {
-        margin-top: 6px;
-        font-size: 1.05rem;
+        margin-top: 4px;
+        font-size: 0.95rem;
         font-weight: 800;
         color: var(--red);
       }
@@ -468,12 +468,12 @@
 
       .items {
         list-style: none;
-        margin-top: 14px;
-        padding-top: 14px;
+        margin-top: 10px;
+        padding-top: 10px;
         border-top: 1px dashed var(--line);
         display: grid;
-        gap: 5px;
-        font-size: 0.82rem;
+        gap: 2px;
+        font-size: 0.76rem;
         color: #4d4840;
       }
 
@@ -492,18 +492,23 @@
 
       .perk {
         align-self: flex-start;
-        margin-top: 14px;
-        padding: 5px 10px;
+        margin-top: 10px;
+        padding: 4px 9px;
         border-radius: 999px;
         background: var(--green-soft);
         color: var(--green);
-        font-size: 0.72rem;
+        font-size: 0.66rem;
         font-weight: 700;
       }
 
       .card .order {
         margin-top: auto;
-        padding-top: 16px;
+        padding-top: 12px;
+      }
+
+      .card .order .btn {
+        height: 40px;
+        font-size: 0.82rem;
       }
 
       .dots {
@@ -1190,7 +1195,8 @@
       </header>
 
       <!-- Full menu link -->
-      <button class="menu-link rise" id="open-menu" type="button" style="animation-delay: 0.3s">
+      <div class="rise" style="animation-delay: 0.3s">
+      <button class="menu-link" id="open-menu" type="button">
         <span class="txt">
           <b>View full menu</b>
           <span>Pork, platters, drinks, desserts &amp; more</span>
@@ -1199,6 +1205,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </span>
       </button>
+      </div>
 
       <!-- Locations -->
       <section class="rise" style="animation-delay: 0.36s" aria-labelledby="find-title">
